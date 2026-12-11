@@ -8,7 +8,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Cairo:wght@400;600;700;800&display=swap"
       rel="stylesheet"
     />
     <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
@@ -16,7 +16,10 @@
     <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
     <style>
       body {
-        font-family: "Inter", system-ui, -apple-system, sans-serif;
+        font-family: "Inter", "Cairo", system-ui, -apple-system, sans-serif;
+      }
+      html[lang="ar"] body {
+        font-family: "Cairo", "Inter", system-ui, -apple-system, sans-serif;
       }
       /* Dark Theme Overrides when dark-theme class is active on body */
       body.dark-theme {
@@ -52,6 +55,25 @@
       }
       body.dark-theme .bg-slate-100:hover {
         background-color: #374151 !important;
+      }
+      body.dark-theme .bg-indigo-50,
+      body.dark-theme .bg-purple-50,
+      body.dark-theme .bg-emerald-50,
+      body.dark-theme .bg-amber-50,
+      body.dark-theme .bg-red-50 {
+        background-color: #1e293b !important;
+        border-color: #334155 !important;
+      }
+      body.dark-theme .text-indigo-700,
+      body.dark-theme .text-indigo-600,
+      body.dark-theme .text-purple-700,
+      body.dark-theme .text-emerald-700,
+      body.dark-theme .text-emerald-800,
+      body.dark-theme .text-amber-800,
+      body.dark-theme .text-amber-900,
+      body.dark-theme .text-red-600,
+      body.dark-theme .text-red-700 {
+        color: #e2e8f0 !important;
       }
       body.dark-theme input,
       body.dark-theme textarea,
@@ -119,6 +141,152 @@
 
       const STORAGE_KEY = "lesson_summarizer_ai_v1";
       const GEMINI_API_KEY = "";
+
+      // UI translations for English ("en") and Arabic ("ar") while preserving site name
+      const UI_TEXT = {
+        en: {
+          appName: "Lesson Summarizer - AI",
+          signedInBadge: "Signed In Successfully",
+          welcomeBack: (name) => `Welcome back, ${name}!`,
+          teacherWelcomeDesc:
+            "You are signed in as a teacher. Share your screen to summarize lessons, create student or teacher accounts, and review study materials.",
+          studentWelcomeDesc:
+            "You are signed in as a student. Open your lesson files to read summaries, chat with the AI assistant, and take quizzes.",
+          startSummarizing: "Start Summarizing",
+          manageAccounts: "Manage Accounts",
+          scrollToFiles: "Scroll down to browse your Lesson Files",
+          openFullWorkspace: "Open Full Workspace",
+          selectLessonHint: "Select any lesson below to open its summary, AI assistant, and quiz.",
+          openLessonFallback: "Open lesson to view summary and quiz.",
+          roleTeacher: "Teacher",
+          roleStudent: "Student",
+          signIn: "Sign In",
+          backToWelcome: "Back to Welcome Page",
+          signInSubtitle: "Sign in with your classroom email and password",
+          publicSignupDisabled: "Public sign-up is disabled. Enter the email and password provided for your account.",
+          emailPlaceholder: "Email address",
+          passwordPlaceholder: "Password",
+          showPassword: "Show password",
+          signingIn: "Signing In...",
+          heroBadge: "Welcome to Lesson Summarizer - AI",
+          heroTitle: "Turn Every Lesson Into Clear Notes, AI Help & Quizzes",
+          heroDesc: "Share your class screen or paste lesson notes to generate instant academic summaries—automatically filtering out camera checks, attendance, and classroom chatter.",
+          getStarted: "Get Started — Sign In",
+          feat1Title: "1. Smart Noise Filter",
+          feat1Desc: "Automatically ignores \"open your camera\", attendance, and chatter—capturing only real lessons.",
+          feat2Title: "2. AI Study Assistant",
+          feat2Desc: "Ask questions, get simple explanations, and review key concepts and homework.",
+          feat3Title: "3. Quizzes & Students",
+          feat3Desc: "Take interactive lesson quizzes and let teachers create and manage student logins.",
+          footerText: "Lesson Summarizer - AI Classroom Workspace",
+          lessons: "Lessons",
+          summarize: "Summarize",
+          accounts: "Accounts",
+          settings: "Settings",
+          logout: "Logout",
+          lessonFiles: "Lesson Files",
+          delete: "Delete",
+          deleteLesson: "Delete Summarized Lesson",
+          areYouSure: "Are you sure?",
+          dontAskAgain: "Don't ask again",
+          cancel: "Cancel",
+          yesDelete: "Yes, Delete",
+          reEnableDelete: "Re-enable delete confirmation",
+          settingsTitle: "Account & Appearance Settings",
+          settingsSubtitle: "Update your name, email, password, profile picture, language, or switch between White and Dark themes.",
+          languageLabel: "Language / اللغة",
+          englishOption: "English",
+          englishDesc: "Left-to-right interface",
+          arabicOption: "العربية",
+          arabicDesc: "واجهة عربية من اليمين إلى اليسار",
+          themeLabel: "Theme Appearance",
+          whiteTheme: "White Theme",
+          whiteThemeDesc: "Clean bright classroom look",
+          darkTheme: "Dark Theme",
+          darkThemeDesc: "Comfortable low-light mode",
+          profilePicLabel: "Profile Picture",
+          uploadFromPc: "Upload From PC",
+          chooseLibrary: "Or choose an avatar from the Profile Picture Library below:",
+          displayName: "Display Name",
+          emailAddress: "Email Address",
+          accountPassword: "Account Password",
+          backWorkspace: "Back to Workspace",
+          saveSettings: "Save Settings",
+          settingsSaved: "Settings saved! Your profile, theme, and account details are updated.",
+          loadingSection: "Loading section..."
+        },
+        ar: {
+          appName: "Lesson Summarizer - AI",
+          signedInBadge: "تم تسجيل الدخول بنجاح",
+          welcomeBack: (name) => `مرحباً بعودتك، ${name}!`,
+          teacherWelcomeDesc:
+            "أنت مسجل دخول كمعلم. يمكنك مشاركة الشاشة لتلخيص الدروس، وإنشاء حسابات الطلاب أو المعلمين، ومراجعة المواد الدراسية.",
+          studentWelcomeDesc:
+            "أنت مسجل دخول كطالب. افتح ملفات الدروس لقراءة الملخصات، والتحدث مع المساعد الذكي، وحل الاختبارات.",
+          startSummarizing: "ابدأ التلخيص",
+          manageAccounts: "إدارة الحسابات",
+          scrollToFiles: "انزل للأسفل لاستعراض ملفات الدروس",
+          openFullWorkspace: "فتح مساحة العمل الكاملة",
+          selectLessonHint: "اختر أي درس أدناه لفتح الملخص والمساعد الذكي والاختبار.",
+          openLessonFallback: "افتح الدرس لعرض الملخص والاختبار.",
+          roleTeacher: "معلم",
+          roleStudent: "طالب",
+          signIn: "تسجيل الدخول",
+          backToWelcome: "العودة إلى صفحة البداية",
+          signInSubtitle: "سجّل الدخول باستخدام البريد الإلكتروني وكلمة المرور الخاصة بحصتك",
+          publicSignupDisabled: "التسجيل العام مغلق. أدخل البريد الإلكتروني وكلمة المرور المخصصة لحسابك.",
+          emailPlaceholder: "البريد الإلكتروني",
+          passwordPlaceholder: "كلمة المرور",
+          showPassword: "إظهار كلمة المرور",
+          signingIn: "جاري الدخول...",
+          heroBadge: "أهلاً بك في Lesson Summarizer - AI",
+          heroTitle: "حوّل كل حصة إلى ملخصات واضحة ومساعد ذكي واختبارات",
+          heroDesc: "شارك شاشة الدرس أو الصق ملاحظات الحصة للحصول على ملخصات دراسية فورية تستبعد تلقائياً فحص الكاميرا والغياب والأحاديث الجانبية.",
+          getStarted: "ابدأ الآن — تسجيل الدخول",
+          feat1Title: "1. تصفية الضجيج تلقائياً",
+          feat1Desc: "يتجاهل تلقائياً عبارات مثل \"افتح الكاميرا\" وتفقد الحضور والكلام الجانبي ليركز على الشرح فقط.",
+          feat2Title: "2. مساعد الدراسة الذكي",
+          feat2Desc: "اطرح أسئلتك واحصل على شرح مبسّط ومراجعة للأفكار الأساسية والواجبات.",
+          feat3Title: "3. اختبارات وإدارة الحسابات",
+          feat3Desc: "اختبر فهمك عبر اختبارات تفاعلية، ويتيح للمعلم إنشاء حسابات الطلاب وإدارتها.",
+          footerText: "مساحة عمل Lesson Summarizer - AI",
+          lessons: "الدروس",
+          summarize: "تلخيص",
+          accounts: "الحسابات",
+          settings: "الإعدادات",
+          logout: "خروج",
+          lessonFiles: "ملفات الدروس",
+          delete: "حذف",
+          deleteLesson: "حذف الدرس الملخص",
+          areYouSure: "تأكيد الحذف",
+          dontAskAgain: "عدم السؤال مرة أخرى",
+          cancel: "إلغاء",
+          yesDelete: "تأكيد الحذف",
+          reEnableDelete: "إعادة تفعيل تأكيد الحذف",
+          settingsTitle: "إعدادات الحساب والمظهر",
+          settingsSubtitle: "عدّل الاسم أو البريد الإلكتروني أو كلمة المرور أو الصورة الرمزية، واختر اللغة أو النمط الفاتح أو الداكن.",
+          languageLabel: "اللغة / Language",
+          englishOption: "English",
+          englishDesc: "Left-to-right interface",
+          arabicOption: "العربية",
+          arabicDesc: "واجهة عربية من اليمين إلى اليسار",
+          themeLabel: "مظهر الواجهة",
+          whiteTheme: "الوضع الفاتح",
+          whiteThemeDesc: "إضاءة واضحة ومريحة للعين",
+          darkTheme: "الوضع الداكن",
+          darkThemeDesc: "إضاءة خافتة مريحة للقراءة",
+          profilePicLabel: "صورة الملف الشخصي",
+          uploadFromPc: "رفع صورة من الجهاز",
+          chooseLibrary: "أو اختر صورة من مكتبة الصور أدناه:",
+          displayName: "الاسم المعروض",
+          emailAddress: "البريد الإلكتروني",
+          accountPassword: "كلمة المرور",
+          backWorkspace: "العودة إلى الدروس",
+          saveSettings: "حفظ التغييرات",
+          settingsSaved: "تم حفظ التغييرات بنجاح.",
+          loadingSection: "جاري التحميل..."
+        }
+      };
 
       // Built-in Avatar / Profile Picture Library
       const AVATAR_LIBRARY = [
@@ -741,6 +909,8 @@ Filtered Transcript: ${cleanLessonText.slice(0, 10000)}`;
             quizResults: [],
             skipDeleteConfirm: false,
             theme: "light",
+            language: "en",
+            savedUser: null,
             teacherProfile: null
           };
         });
@@ -755,7 +925,7 @@ Filtered Transcript: ${cleanLessonText.slice(0, 10000)}`;
           }
         }, [localData]);
 
-        // Apply light/dark theme class to body
+        // Apply light/dark theme class and English/Arabic RTL direction
         React.useEffect(() => {
           const activeTheme = localData.theme || "light";
           if (activeTheme === "dark") {
@@ -763,13 +933,69 @@ Filtered Transcript: ${cleanLessonText.slice(0, 10000)}`;
           } else {
             document.body.classList.remove("dark-theme");
           }
-        }, [localData.theme]);
+          const lang = localData.language === "ar" ? "ar" : "en";
+          document.documentElement.lang = lang;
+          document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
+        }, [localData.theme, localData.language]);
+
+        const activeLang = localData.language === "ar" ? "ar" : "en";
+        const t = (key) => UI_TEXT[activeLang]?.[key] || UI_TEXT.en[key] || key;
+        const setAppLanguage = (lang) =>
+          setLocalData((prev) => ({
+            ...prev,
+            language: lang === "ar" ? "ar" : "en",
+            savedUser: prev.savedUser
+              ? { ...prev.savedUser, language: lang === "ar" ? "ar" : "en" }
+              : null
+          }));
+
+        const renderTopLanguageToggle = () => (
+          <div
+            className="inline-flex items-center rounded-xl bg-slate-800/80 border border-slate-700 p-0.5 text-xs font-semibold"
+            role="group"
+            aria-label="Language selector"
+          >
+            <button
+              type="button"
+              onClick={() => setAppLanguage("en")}
+              className={`px-2.5 py-1 rounded-lg transition cursor-pointer ${
+                activeLang === "en"
+                  ? "bg-indigo-600 text-white"
+                  : "text-slate-300 hover:text-white"
+              }`}
+            >
+              EN
+            </button>
+            <button
+              type="button"
+              onClick={() => setAppLanguage("ar")}
+              className={`px-2.5 py-1 rounded-lg transition cursor-pointer ${
+                activeLang === "ar"
+                  ? "bg-indigo-600 text-white"
+                  : "text-slate-300 hover:text-white"
+              }`}
+            >
+              العربية
+            </button>
+          </div>
+        );
 
         const [fbLessons, setFbLessons] = React.useState(SAMPLE_LESSONS);
         const [fbStudents, setFbStudents] = React.useState([]);
         const [fbQuizResults, setFbQuizResults] = React.useState([]);
 
-        const [currentUser, setCurrentUser] = React.useState(null);
+        const [currentUser, setCurrentUser] = React.useState(() => {
+          try {
+            if (typeof window !== "undefined" && window.localStorage) {
+              const saved = window.localStorage.getItem(STORAGE_KEY);
+              if (saved) {
+                const parsed = JSON.parse(saved);
+                if (parsed && parsed.savedUser) return parsed.savedUser;
+              }
+            }
+          } catch (err) {}
+          return null;
+        });
         const [showWelcome, setShowWelcome] = React.useState(true);
         const [email, setEmail] = React.useState("");
         const [password, setPassword] = React.useState("");
@@ -878,28 +1104,32 @@ Filtered Transcript: ${cleanLessonText.slice(0, 10000)}`;
               return;
             }
             if (fbUser.email?.toLowerCase() === TEACHER_ADMIN.email.toLowerCase()) {
-              setCurrentUser({
+              const nextUser = {
                 id: fbUser.uid,
                 name: TEACHER_ADMIN.name,
                 email: fbUser.email,
                 role: "teacher"
-              });
+              };
+              setCurrentUser(nextUser);
+              setLocalData((prev) => ({ ...prev, savedUser: nextUser }));
               return;
             }
             try {
               const userSnap = await sdk.getDoc(sdk.doc(db, "users", fbUser.uid));
               if (userSnap.exists() && userSnap.data().role === "teacher") {
-                setCurrentUser({
+                const nextUser = {
                   id: fbUser.uid,
                   name: userSnap.data().name || fbUser.email?.split("@")[0] || "Teacher",
                   email: fbUser.email || "",
                   avatar: userSnap.data().avatar || "",
                   role: "teacher"
-                });
+                };
+                setCurrentUser(nextUser);
+                setLocalData((prev) => ({ ...prev, savedUser: nextUser }));
                 return;
               }
               const snap = await sdk.getDoc(sdk.doc(db, "students", fbUser.uid));
-              setCurrentUser({
+              const nextUser = {
                 id: fbUser.uid,
                 name: snap.exists()
                   ? snap.data().name
@@ -907,14 +1137,18 @@ Filtered Transcript: ${cleanLessonText.slice(0, 10000)}`;
                 email: fbUser.email || "",
                 avatar: snap.exists() ? snap.data().avatar || "" : "",
                 role: "student"
-              });
+              };
+              setCurrentUser(nextUser);
+              setLocalData((prev) => ({ ...prev, savedUser: nextUser }));
             } catch (err) {
-              setCurrentUser({
+              const nextUser = {
                 id: fbUser.uid,
                 name: fbUser.email?.split("@")[0] || "Student",
                 email: fbUser.email || "",
                 role: "student"
-              });
+              };
+              setCurrentUser(nextUser);
+              setLocalData((prev) => ({ ...prev, savedUser: nextUser }));
             }
           });
           return () => unsubAuth();
@@ -1228,10 +1462,9 @@ Filtered Notes/Transcript: ${effectiveTranscript.slice(0, 12000)}`;
                   try {
                     cred = await sdk.createUserWithEmailAndPassword(auth, cleanEmail, password);
                   } catch (createErr) {
-                    setCurrentUser({
-                      ...effectiveTeacher,
-                      id: effectiveTeacher.id
-                    });
+                    const fallbackUser = { ...effectiveTeacher, id: effectiveTeacher.id };
+                    setCurrentUser(fallbackUser);
+                    setLocalData((prev) => ({ ...prev, savedUser: fallbackUser }));
                     setEmail("");
                     setPassword("");
                     setView("home");
@@ -1243,32 +1476,32 @@ Filtered Notes/Transcript: ${effectiveTranscript.slice(0, 12000)}`;
                 }
               }
 
+              let signedUser;
               if (cleanEmail === effectiveTeacher.email.toLowerCase()) {
-                setCurrentUser({
-                  ...effectiveTeacher,
-                  id: cred.user.uid
-                });
+                signedUser = { ...effectiveTeacher, id: cred.user.uid };
               } else {
                 const teacherSnap = await sdk.getDoc(sdk.doc(db, "users", cred.user.uid));
                 if (teacherSnap.exists() && teacherSnap.data().role === "teacher") {
-                  setCurrentUser({
+                  signedUser = {
                     id: cred.user.uid,
                     name: teacherSnap.data().name || cleanEmail.split("@")[0],
                     email: cred.user.email,
                     avatar: teacherSnap.data().avatar || "",
                     role: "teacher"
-                  });
+                  };
                 } else {
                   const snap = await sdk.getDoc(sdk.doc(db, "students", cred.user.uid));
-                  setCurrentUser({
+                  signedUser = {
                     id: cred.user.uid,
                     name: snap.exists() ? snap.data().name : cleanEmail.split("@")[0],
                     email: cred.user.email,
                     avatar: snap.exists() ? snap.data().avatar || "" : "",
                     role: "student"
-                  });
+                  };
                 }
               }
+              setCurrentUser(signedUser);
+              setLocalData((prev) => ({ ...prev, savedUser: signedUser }));
               setEmail("");
               setPassword("");
               setView("home");
@@ -1283,6 +1516,7 @@ Filtered Notes/Transcript: ${effectiveTranscript.slice(0, 12000)}`;
 
           if (isTeacherCreds) {
             setCurrentUser(effectiveTeacher);
+            setLocalData((prev) => ({ ...prev, savedUser: effectiveTeacher }));
             setEmail("");
             setPassword("");
             setView("home");
@@ -1294,7 +1528,9 @@ Filtered Notes/Transcript: ${effectiveTranscript.slice(0, 12000)}`;
             (a) => a.email.toLowerCase() === cleanEmail && a.password === password
           );
           if (found) {
-            setCurrentUser({ ...found, role: found.role || "student" });
+            const studentSession = { ...found, role: found.role || "student" };
+            setCurrentUser(studentSession);
+            setLocalData((prev) => ({ ...prev, savedUser: studentSession }));
             setEmail("");
             setPassword("");
             setView("home");
@@ -1369,7 +1605,9 @@ Filtered Notes/Transcript: ${effectiveTranscript.slice(0, 12000)}`;
                 : acc
             );
             const nextTeacherProfile =
-              currentUser.id === "teacher-admin"
+              currentUser.id === "teacher-admin" ||
+              (currentUser.email || "").toLowerCase() ===
+                (prev.teacherProfile?.email || TEACHER_ADMIN.email).toLowerCase()
                 ? {
                     ...(prev.teacherProfile || TEACHER_ADMIN),
                     name: updatedName,
@@ -1381,7 +1619,8 @@ Filtered Notes/Transcript: ${effectiveTranscript.slice(0, 12000)}`;
             return {
               ...prev,
               accounts: nextAccounts,
-              teacherProfile: nextTeacherProfile
+              teacherProfile: nextTeacherProfile,
+              savedUser: updatedUserObj
             };
           });
 
@@ -1404,7 +1643,7 @@ Filtered Notes/Transcript: ${effectiveTranscript.slice(0, 12000)}`;
             }
           }
 
-          setSettingsSavedMsg("Settings saved! Your profile, theme, and account details are updated.");
+          setSettingsSavedMsg(t("settingsSaved"));
         };
 
         const executeDeleteLesson = async (lessonId) => {
@@ -1550,6 +1789,7 @@ Filtered Notes/Transcript: ${effectiveTranscript.slice(0, 12000)}`;
               await fbServices.sdk.signOut(fbServices.auth);
             } catch (err) {}
           }
+          setLocalData((prev) => ({ ...prev, savedUser: null }));
           setCurrentUser(null);
           setShowPostLoginWelcome(false);
           setSelectedLessonId(null);
@@ -1630,7 +1870,7 @@ Filtered Notes/Transcript: ${effectiveTranscript.slice(0, 12000)}`;
         if (!fbReady) {
           return (
             <div className="min-h-screen bg-slate-900 text-white flex items-center justify-center text-sm">
-              Loading Lesson Summarizer - AI...
+              Loading <span dir="ltr" className="mx-1">Lesson Summarizer - AI</span>...
             </div>
           );
         }
@@ -1639,28 +1879,31 @@ Filtered Notes/Transcript: ${effectiveTranscript.slice(0, 12000)}`;
           if (showWelcome) {
             return (
               <div className="min-h-screen bg-gradient-to-br from-slate-950 via-indigo-950 to-slate-900 text-white flex flex-col justify-between p-4 sm:p-8">
-                <header className="max-w-5xl w-full mx-auto flex items-center justify-between">
-                  <div className="text-lg font-extrabold tracking-tight text-white">
-                    Lesson Summarizer - AI
+                <header className="max-w-5xl w-full mx-auto flex items-center justify-between gap-2">
+                  <div dir="ltr" className="text-lg font-extrabold tracking-tight text-white">
+                    {t("appName")}
                   </div>
-                  <button
-                    type="button"
-                    onClick={() => navigateWithDelay(() => setShowWelcome(false))}
-                    className="px-4 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-xs sm:text-sm font-semibold transition cursor-pointer"
-                  >
-                    Sign In
-                  </button>
+                  <div className="flex items-center gap-2">
+                    {renderTopLanguageToggle()}
+                    <button
+                      type="button"
+                      onClick={() => navigateWithDelay(() => setShowWelcome(false))}
+                      className="px-4 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-xs sm:text-sm font-semibold transition cursor-pointer"
+                    >
+                      {t("signIn")}
+                    </button>
+                  </div>
                 </header>
 
                 <main className="max-w-4xl w-full mx-auto my-10 text-center space-y-6">
                   <div className="inline-block px-3.5 py-1 rounded-full bg-indigo-500/20 border border-indigo-400/30 text-indigo-200 text-xs font-semibold">
-                    Welcome to Lesson Summarizer - AI
+                    {t("heroBadge")}
                   </div>
                   <h1 className="text-3xl sm:text-5xl font-extrabold tracking-tight leading-tight">
-                    Turn Every Lesson Into Clear Notes, AI Help & Quizzes
+                    {t("heroTitle")}
                   </h1>
                   <p className="text-slate-300 text-sm sm:text-lg max-w-2xl mx-auto leading-relaxed">
-                    Share your class screen or paste lesson notes to generate instant academic summaries—automatically filtering out camera checks, attendance, and classroom chatter.
+                    {t("heroDesc")}
                   </p>
 
                   <div className="pt-2 flex flex-wrap items-center justify-center gap-3">
@@ -1669,132 +1912,144 @@ Filtered Notes/Transcript: ${effectiveTranscript.slice(0, 12000)}`;
                       onClick={() => navigateWithDelay(() => setShowWelcome(false))}
                       className="px-6 py-3 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-semibold text-sm shadow-lg shadow-indigo-600/30 transition cursor-pointer"
                     >
-                      Get Started — Sign In
+                      {t("getStarted")}
                     </button>
                   </div>
 
                   <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-6 text-left">
                     <div className="bg-white/5 border border-white/10 rounded-2xl p-5">
-                      <div className="text-sm font-bold text-indigo-300">1. Smart Noise Filter</div>
+                      <div className="text-sm font-bold text-indigo-300">{t("feat1Title")}</div>
                       <p className="text-xs text-slate-300 mt-1.5 leading-relaxed">
-                        Automatically ignores "open your camera", attendance, and chatter—capturing only real lessons.
+                        {t("feat1Desc")}
                       </p>
                     </div>
                     <div className="bg-white/5 border border-white/10 rounded-2xl p-5">
-                      <div className="text-sm font-bold text-emerald-300">2. AI Study Assistant</div>
+                      <div className="text-sm font-bold text-emerald-300">{t("feat2Title")}</div>
                       <p className="text-xs text-slate-300 mt-1.5 leading-relaxed">
-                        Ask questions, get simple explanations, and review key concepts and homework.
+                        {t("feat2Desc")}
                       </p>
                     </div>
                     <div className="bg-white/5 border border-white/10 rounded-2xl p-5">
-                      <div className="text-sm font-bold text-amber-300">3. Quizzes & Students</div>
+                      <div className="text-sm font-bold text-amber-300">{t("feat3Title")}</div>
                       <p className="text-xs text-slate-300 mt-1.5 leading-relaxed">
-                        Take interactive lesson quizzes and let teachers create and manage student logins.
+                        {t("feat3Desc")}
                       </p>
                     </div>
                   </div>
                 </main>
 
                 <footer className="max-w-5xl w-full mx-auto text-center text-xs text-slate-400">
-                  Lesson Summarizer - AI Classroom Workspace
+                  {t("footerText")}
                 </footer>
               </div>
             );
           }
 
           return (
-            <div className="min-h-screen bg-slate-900 flex items-center justify-center p-4">
-              <div className="bg-white rounded-2xl shadow-xl max-w-md w-full p-7">
+            <div className="min-h-screen bg-slate-900 flex flex-col justify-between p-4">
+              <header className="max-w-5xl w-full mx-auto flex items-center justify-between gap-2 pt-2">
                 <button
                   type="button"
                   onClick={() => navigateWithDelay(() => setShowWelcome(true))}
-                  className="text-xs font-semibold text-indigo-600 hover:underline mb-3 cursor-pointer"
+                  className="text-xs font-semibold text-indigo-300 hover:underline cursor-pointer"
                 >
-                  Back to Welcome Page
+                  {t("backToWelcome")}
                 </button>
-                <h1 className="text-2xl font-bold text-indigo-700">Lesson Summarizer - AI</h1>
-                <p className="text-xs text-slate-500 mt-1">
-                  Sign in with your classroom email and password
-                </p>
+                {renderTopLanguageToggle()}
+              </header>
+              <div className="flex-1 flex items-center justify-center py-4">
+                <div className="bg-white rounded-2xl shadow-xl max-w-md w-full p-7">
+                  <h1 dir="ltr" className="text-2xl font-bold text-indigo-700">{t("appName")}</h1>
+                  <p className="text-xs text-slate-500 mt-1">
+                    {t("signInSubtitle")}
+                  </p>
 
-                <div className="mt-4 bg-amber-50 border border-amber-200 text-amber-800 text-xs p-3 rounded-xl">
-                  Public sign-up is disabled. Enter the email and password provided for your account.
-                </div>
-
-                {authError && (
-                  <div className="mt-3 bg-red-50 text-red-700 text-xs p-3 rounded-xl border border-red-200">
-                    {authError}
+                  <div className="mt-4 bg-amber-50 border border-amber-200 text-amber-800 text-xs p-3 rounded-xl">
+                    {t("publicSignupDisabled")}
                   </div>
-                )}
 
-                <form onSubmit={handleAuthSubmit} className="mt-4 space-y-3">
-                  <input
-                    type="email"
-                    required
-                    value={email}
-                    onChange={(e) => setEmail(e.target.value)}
-                    placeholder="Email address"
-                    className="w-full border border-slate-300 rounded-xl px-3.5 py-2.5 text-sm outline-none focus:ring-2 focus:ring-indigo-500"
-                  />
-                  <input
-                    type={showPassword ? "text" : "password"}
-                    required
-                    value={password}
-                    onChange={(e) => setPassword(e.target.value)}
-                    placeholder="Password"
-                    className="w-full border border-slate-300 rounded-xl px-3.5 py-2.5 text-sm outline-none focus:ring-2 focus:ring-indigo-500"
-                  />
-                  <label className="flex items-center gap-2 text-xs text-slate-600 select-none cursor-pointer">
+                  {authError && (
+                    <div className="mt-3 bg-red-50 text-red-700 text-xs p-3 rounded-xl border border-red-200">
+                      {authError}
+                    </div>
+                  )}
+
+                  <form onSubmit={handleAuthSubmit} className="mt-4 space-y-3">
                     <input
-                      type="checkbox"
-                      checked={showPassword}
-                      onChange={(e) => setShowPassword(e.target.checked)}
-                      className="rounded border-slate-300 text-indigo-600 focus:ring-indigo-500"
+                      type="email"
+                      required
+                      value={email}
+                      onChange={(e) => setEmail(e.target.value)}
+                      placeholder={t("emailPlaceholder")}
+                      className="w-full border border-slate-300 rounded-xl px-3.5 py-2.5 text-sm outline-none focus:ring-2 focus:ring-indigo-500"
                     />
-                    <span>Show password</span>
-                  </label>
-                  <button
-                    type="submit"
-                    disabled={authBusy}
-                    className="w-full bg-indigo-600 hover:bg-indigo-700 disabled:opacity-60 text-white font-semibold py-2.5 rounded-xl text-sm transition cursor-pointer"
-                  >
-                    {authBusy ? "Signing In..." : "Sign In"}
-                  </button>
-                </form>
+                    <input
+                      type={showPassword ? "text" : "password"}
+                      required
+                      value={password}
+                      onChange={(e) => setPassword(e.target.value)}
+                      placeholder={t("passwordPlaceholder")}
+                      className="w-full border border-slate-300 rounded-xl px-3.5 py-2.5 text-sm outline-none focus:ring-2 focus:ring-indigo-500"
+                    />
+                    <label className="flex items-center gap-2 text-xs text-slate-600 select-none cursor-pointer">
+                      <input
+                        type="checkbox"
+                        checked={showPassword}
+                        onChange={(e) => setShowPassword(e.target.checked)}
+                        className="rounded border-slate-300 text-indigo-600 focus:ring-indigo-500"
+                      />
+                      <span>{t("showPassword")}</span>
+                    </label>
+                    <button
+                      type="submit"
+                      disabled={authBusy}
+                      className="w-full bg-indigo-600 hover:bg-indigo-700 disabled:opacity-60 text-white font-semibold py-2.5 rounded-xl text-sm transition cursor-pointer"
+                    >
+                      {authBusy ? t("signingIn") : t("signIn")}
+                    </button>
+                  </form>
+                </div>
               </div>
+              <div className="h-4" />
             </div>
           );
         }
 
-        const isTeacher = currentUser.role === "teacher";
+        const isTeacher =
+          currentUser.role === "teacher" ||
+          currentUser.id === "teacher-admin" ||
+          (currentUser.email || "").toLowerCase() ===
+            (localData.teacherProfile?.email || TEACHER_ADMIN.email).toLowerCase();
         const activeLesson = activeLessons.find((l) => l.id === selectedLessonId) || null;
+        const roleLabel = isTeacher ? t("roleTeacher") : t("roleStudent");
 
         if (showPostLoginWelcome) {
           return (
             <div className="min-h-screen bg-gradient-to-br from-indigo-950 via-slate-900 to-slate-950 text-white flex flex-col justify-between p-4 sm:p-8">
-              <header className="max-w-5xl w-full mx-auto flex items-center justify-between">
+              <header className="max-w-5xl w-full mx-auto flex flex-wrap items-center justify-between gap-2">
                 <div className="flex items-center gap-2.5">
-                  <span className="text-lg font-extrabold tracking-tight text-white">
-                    Lesson Summarizer - AI
+                  <span dir="ltr" className="text-lg font-extrabold tracking-tight text-white">
+                    {t("appName")}
                   </span>
-                  <span className="text-xs px-2.5 py-0.5 rounded-full bg-indigo-500/20 border border-indigo-400/30 text-indigo-200 font-semibold capitalize">
-                    {currentUser.role}
+                  <span className="text-xs px-2.5 py-0.5 rounded-full bg-indigo-500/20 border border-indigo-400/30 text-indigo-200 font-semibold">
+                    {roleLabel}
                   </span>
                 </div>
-                <div className="flex items-center gap-2">
+                <div className="flex flex-wrap items-center gap-2">
+                  {renderTopLanguageToggle()}
                   <button
                     type="button"
                     onClick={openSettingsView}
                     className="px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-xs font-semibold transition cursor-pointer"
                   >
-                    Settings
+                    {t("settings")}
                   </button>
                   <button
                     type="button"
                     onClick={() => navigateWithDelay(handleLogout)}
                     className="px-3.5 py-2 rounded-xl bg-red-500/20 hover:bg-red-500/30 text-red-200 text-xs font-semibold transition cursor-pointer"
                   >
-                    Logout
+                    {t("logout")}
                   </button>
                 </div>
               </header>
@@ -1802,15 +2057,19 @@ Filtered Notes/Transcript: ${effectiveTranscript.slice(0, 12000)}`;
               <main className="max-w-4xl w-full mx-auto my-8 space-y-10">
                 <div className="bg-white/5 border border-white/10 rounded-3xl p-6 sm:p-10 text-center space-y-6 shadow-2xl">
                   <div className="inline-block px-3.5 py-1 rounded-full bg-emerald-500/20 border border-emerald-400/30 text-emerald-200 text-xs font-semibold">
-                    Signed In Successfully
+                    {t("signedInBadge")}
                   </div>
                   <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight">
-                    Welcome back, {currentUser.name}!
+                    {activeLang === "ar" ? (
+                      <>
+                        مرحباً بعودتك، <span dir="ltr">{currentUser.name}</span>!
+                      </>
+                    ) : (
+                      t("welcomeBack")(currentUser.name)
+                    )}
                   </h1>
                   <p className="text-slate-300 text-sm sm:text-base max-w-xl mx-auto leading-relaxed">
-                    {isTeacher
-                      ? "You are signed in as a teacher. Share your screen to summarize lessons, create student or teacher accounts, and review study materials."
-                      : "You are signed in as a student. Open your lesson files to read summaries, chat with the AI assistant, and take quizzes."}
+                    {isTeacher ? t("teacherWelcomeDesc") : t("studentWelcomeDesc")}
                   </p>
 
                   <div className="pt-2 flex flex-wrap items-center justify-center gap-3">
@@ -1824,7 +2083,7 @@ Filtered Notes/Transcript: ${effectiveTranscript.slice(0, 12000)}`;
                       }
                       className="px-6 py-3 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-semibold text-sm shadow-lg shadow-indigo-600/30 transition cursor-pointer"
                     >
-                      Start Summarizing
+                      {t("startSummarizing")}
                     </button>
                     {isTeacher && (
                       <button
@@ -1837,22 +2096,22 @@ Filtered Notes/Transcript: ${effectiveTranscript.slice(0, 12000)}`;
                         }
                         className="px-6 py-3 rounded-xl bg-white/10 hover:bg-white/20 text-white font-semibold text-sm transition cursor-pointer"
                       >
-                        Manage Accounts
+                        {t("manageAccounts")} ({activeStudents.length})
                       </button>
                     )}
                   </div>
 
                   <p className="text-xs text-slate-400 pt-1">
-                    Scroll down to browse your Lesson Files
+                    {t("scrollToFiles")}
                   </p>
                 </div>
 
                 <section className="bg-white/5 border border-white/10 rounded-3xl p-6 sm:p-8 shadow-xl">
                   <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
                     <div>
-                      <h2 className="text-xl font-bold text-white">Lesson Files</h2>
+                      <h2 className="text-xl font-bold text-white">{t("lessonFiles")}</h2>
                       <p className="text-xs text-slate-300 mt-0.5">
-                        Select any lesson below to open its summary, AI assistant, and quiz.
+                        {t("selectLessonHint")}
                       </p>
                     </div>
                     <button
@@ -1865,7 +2124,7 @@ Filtered Notes/Transcript: ${effectiveTranscript.slice(0, 12000)}`;
                       }
                       className="px-3.5 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-xs font-semibold text-indigo-200 transition cursor-pointer"
                     >
-                      Open Full Workspace
+                      {t("openFullWorkspace")}
                     </button>
                   </div>
 
@@ -1889,12 +2148,12 @@ Filtered Notes/Transcript: ${effectiveTranscript.slice(0, 12000)}`;
                             onClick={(e) => requestDeleteLesson(e, lesson)}
                             className="px-2 py-0.5 rounded-lg text-[11px] font-semibold bg-red-500/20 text-red-200 hover:bg-red-500/40 cursor-pointer"
                           >
-                            Delete
+                            {t("delete")}
                           </button>
                         </div>
                         <h3 className="font-bold text-white mt-1">{lesson.title}</h3>
                         <p className="text-xs text-slate-300 mt-2 line-clamp-2">
-                          {lesson.summary?.overview || "Open lesson to view summary and quiz."}
+                          {lesson.summary?.overview || t("openLessonFallback")}
                         </p>
                       </div>
                     ))}
@@ -1903,7 +2162,7 @@ Filtered Notes/Transcript: ${effectiveTranscript.slice(0, 12000)}`;
               </main>
 
               <footer className="max-w-5xl w-full mx-auto text-center text-xs text-slate-400">
-                Lesson Summarizer - AI Classroom Workspace
+                {t("footerText")}
               </footer>
             </div>
           );
@@ -1917,7 +2176,7 @@ Filtered Notes/Transcript: ${effectiveTranscript.slice(0, 12000)}`;
                 <div className="bg-white rounded-2xl px-6 py-5 shadow-2xl border border-slate-200 flex items-center gap-3.5">
                   <div className="w-5 h-5 border-2 border-indigo-600 border-t-transparent rounded-full animate-spin" />
                   <span className="text-sm font-semibold text-slate-800">
-                    Loading section...
+                    {t("loadingSection")}
                   </span>
                 </div>
               </div>
@@ -1927,7 +2186,7 @@ Filtered Notes/Transcript: ${effectiveTranscript.slice(0, 12000)}`;
             {lessonPendingDelete && (
               <div className="fixed inset-0 z-50 bg-slate-950/65 backdrop-blur-xs flex items-center justify-center p-4">
                 <div className="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border border-slate-200 space-y-4">
-                  <h3 className="text-lg font-bold text-slate-900">Are you sure?</h3>
+                  <h3 className="text-lg font-bold text-slate-900">{t("areYouSure")}</h3>
                   <p className="text-xs text-slate-600 leading-relaxed">
                     Do you want to delete the summarized lesson{" "}
                     <span className="font-semibold text-slate-900">
@@ -1943,7 +2202,7 @@ Filtered Notes/Transcript: ${effectiveTranscript.slice(0, 12000)}`;
                       onChange={(e) => setDontAskDeleteChecked(e.target.checked)}
                       className="rounded border-slate-300 text-indigo-600 focus:ring-indigo-500"
                     />
-                    <span>Don't ask again</span>
+                    <span>{t("dontAskAgain")}</span>
                   </label>
 
                   <div className="flex items-center justify-end gap-2 pt-2">
@@ -1952,22 +2211,22 @@ Filtered Notes/Transcript: ${effectiveTranscript.slice(0, 12000)}`;
                       onClick={() => setLessonPendingDelete(null)}
                       className="px-4 py-2 rounded-xl text-xs font-semibold bg-slate-100 hover:bg-slate-200 text-slate-700 cursor-pointer"
                     >
-                      Cancel
+                      {t("cancel")}
                     </button>
                     <button
                       type="button"
                       onClick={confirmDeleteLessonModal}
                       className="px-4 py-2 rounded-xl text-xs font-semibold bg-red-600 hover:bg-red-700 text-white cursor-pointer"
                     >
-                      Yes, Delete
+                      {t("yesDelete")}
                     </button>
                   </div>
                 </div>
               </div>
             )}
 
-            <header className="bg-white border-b border-slate-200 px-4 py-3 flex flex-wrap items-center justify-between gap-2">
-              <div className="flex items-center gap-2.5">
+            <header className="bg-white border-b border-slate-200 px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+              <div className="flex items-center gap-3">
                 <button
                   onClick={() =>
                     navigateWithDelay(() => {
@@ -1975,21 +2234,23 @@ Filtered Notes/Transcript: ${effectiveTranscript.slice(0, 12000)}`;
                       setView("home");
                     })
                   }
-                  className="font-bold text-indigo-700 text-lg cursor-pointer"
+                  dir="ltr"
+                  className="font-bold text-indigo-700 text-lg sm:text-xl cursor-pointer"
                 >
-                  Lesson Summarizer - AI
+                  {t("appName")}
                 </button>
-                <div className="flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-indigo-50 text-indigo-700 text-xs font-semibold">
+                <div className="flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-indigo-50 text-indigo-700 text-sm sm:text-base font-bold border border-indigo-200/70">
                   <img
                     src={currentUser.avatar || AVATAR_LIBRARY[0].url}
                     alt={currentUser.name}
-                    className="w-5 h-5 rounded-full object-cover border border-indigo-200"
+                    className="w-8 h-8 rounded-full object-cover border border-indigo-300"
                   />
-                  <span>{currentUser.name}</span>
+                  <span dir="ltr">{currentUser.name}</span>
                 </div>
               </div>
 
               <div className="flex flex-wrap items-center gap-2">
+                {renderTopLanguageToggle()}
                 <button
                   onClick={() =>
                     navigateWithDelay(() => {
@@ -1997,9 +2258,9 @@ Filtered Notes/Transcript: ${effectiveTranscript.slice(0, 12000)}`;
                       setView("home");
                     })
                   }
-                  className="px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 hover:bg-slate-200 cursor-pointer"
+                  className="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-100 hover:bg-slate-200 cursor-pointer"
                 >
-                  Lessons
+                  {t("lessons")}
                 </button>
                 <button
                   onClick={() =>
@@ -2008,9 +2269,9 @@ Filtered Notes/Transcript: ${effectiveTranscript.slice(0, 12000)}`;
                       setView("capture");
                     })
                   }
-                  className="px-3 py-1.5 rounded-xl text-xs font-semibold bg-indigo-50 text-indigo-700 hover:bg-indigo-100 cursor-pointer"
+                  className="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-indigo-50 text-indigo-700 hover:bg-indigo-100 cursor-pointer"
                 >
-                  Summarize
+                  {t("summarize")}
                 </button>
                 {isTeacher && (
                   <button
@@ -2020,22 +2281,22 @@ Filtered Notes/Transcript: ${effectiveTranscript.slice(0, 12000)}`;
                         setView("students");
                       })
                     }
-                    className="px-3 py-1.5 rounded-xl text-xs font-semibold bg-purple-50 text-purple-700 hover:bg-purple-100 cursor-pointer"
+                    className="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-purple-50 text-purple-700 hover:bg-purple-100 cursor-pointer"
                   >
-                    Accounts ({activeStudents.length})
+                    {t("accounts")} ({activeStudents.length})
                   </button>
                 )}
                 <button
                   onClick={openSettingsView}
-                  className="px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 hover:bg-slate-200 text-slate-700 cursor-pointer"
+                  className="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-100 hover:bg-slate-200 text-slate-700 cursor-pointer"
                 >
-                  Settings
+                  {t("settings")}
                 </button>
                 <button
                   onClick={() => navigateWithDelay(handleLogout)}
-                  className="px-3 py-1.5 rounded-xl text-xs font-semibold text-red-600 hover:bg-red-50 cursor-pointer"
+                  className="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold text-red-600 hover:bg-red-50 cursor-pointer"
                 >
-                  Logout
+                  {t("logout")}
                 </button>
               </div>
             </header>
@@ -2048,14 +2309,14 @@ Filtered Notes/Transcript: ${effectiveTranscript.slice(0, 12000)}`;
                       onClick={() => navigateWithDelay(() => setSelectedLessonId(null))}
                       className="text-xs font-semibold text-indigo-600 hover:underline cursor-pointer"
                     >
-                      Back to Lesson Files
+                      Back to {t("lessonFiles")}
                     </button>
                     <button
                       type="button"
                       onClick={(e) => requestDeleteLesson(e, activeLesson)}
                       className="px-3 py-1.5 rounded-xl text-xs font-semibold bg-red-50 text-red-600 hover:bg-red-100 cursor-pointer"
                     >
-                      Delete Summarized Lesson
+                      {t("deleteLesson")}
                     </button>
                   </div>
 
@@ -2283,9 +2544,9 @@ Filtered Notes/Transcript: ${effectiveTranscript.slice(0, 12000)}`;
                 <div className="max-w-2xl mx-auto bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-xs space-y-6">
                   <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-4">
                     <div>
-                      <h2 className="text-xl font-bold text-slate-900">Account & Appearance Settings</h2>
+                      <h2 className="text-xl font-bold text-slate-900">{t("settingsTitle")}</h2>
                       <p className="text-xs text-slate-500 mt-0.5">
-                        Update your name, email, password, profile picture, or switch between White and Dark themes.
+                        {t("settingsSubtitle")}
                       </p>
                     </div>
                     <button
@@ -2293,21 +2554,48 @@ Filtered Notes/Transcript: ${effectiveTranscript.slice(0, 12000)}`;
                       onClick={() => navigateWithDelay(handleLogout)}
                       className="px-4 py-2 rounded-xl text-xs font-semibold bg-red-50 text-red-600 hover:bg-red-100 cursor-pointer"
                     >
-                      Logout
+                      {t("logout")}
                     </button>
                   </div>
 
-                  {settingsSavedMsg && (
-                    <div className="bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs p-3 rounded-xl font-medium">
-                      {settingsSavedMsg}
-                    </div>
-                  )}
-
                   <form onSubmit={handleSaveSettings} className="space-y-6">
+                    {/* Language Selection: English or Arabic Only */}
+                    <div>
+                      <label className="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">
+                        {t("languageLabel")}
+                      </label>
+                      <div className="grid grid-cols-2 gap-3">
+                        <button
+                          type="button"
+                          onClick={() => setAppLanguage("en")}
+                          className={`p-3.5 rounded-xl border text-left transition cursor-pointer ${
+                            activeLang === "en"
+                              ? "border-indigo-600 bg-indigo-50/70 text-indigo-900 font-bold"
+                              : "border-slate-200 text-slate-700"
+                          }`}
+                        >
+                          <div className="text-sm">{t("englishOption")}</div>
+                          <div className="text-[11px] opacity-75 font-normal">{t("englishDesc")}</div>
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => setAppLanguage("ar")}
+                          className={`p-3.5 rounded-xl border text-left transition cursor-pointer ${
+                            activeLang === "ar"
+                              ? "border-indigo-600 bg-indigo-50/70 text-indigo-900 font-bold"
+                              : "border-slate-200 text-slate-700"
+                          }`}
+                        >
+                          <div className="text-sm">{t("arabicOption")}</div>
+                          <div className="text-[11px] opacity-75 font-normal">{t("arabicDesc")}</div>
+                        </button>
+                      </div>
+                    </div>
+
                     {/* Theme Selection: White Theme vs Dark Theme */}
                     <div>
                       <label className="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">
-                        Theme Appearance
+                        {t("themeLabel")}
                       </label>
                       <div className="grid grid-cols-2 gap-3">
                         <button
@@ -2319,8 +2607,8 @@ Filtered Notes/Transcript: ${effectiveTranscript.slice(0, 12000)}`;
                               : "border-slate-200 text-slate-700"
                           }`}
                         >
-                          <div className="text-sm">White Theme</div>
-                          <div className="text-[11px] opacity-75 font-normal">Clean bright classroom look</div>
+                          <div className="text-sm">{t("whiteTheme")}</div>
+                          <div className="text-[11px] opacity-75 font-normal">{t("whiteThemeDesc")}</div>
                         </button>
                         <button
                           type="button"
@@ -2331,8 +2619,8 @@ Filtered Notes/Transcript: ${effectiveTranscript.slice(0, 12000)}`;
                               : "border-slate-200 text-slate-700"
                           }`}
                         >
-                          <div className="text-sm">Dark Theme</div>
-                          <div className="text-[11px] opacity-75 font-normal">Comfortable low-light mode</div>
+                          <div className="text-sm">{t("darkTheme")}</div>
+                          <div className="text-[11px] opacity-75 font-normal">{t("darkThemeDesc")}</div>
                         </button>
                       </div>
                     </div>
@@ -2373,7 +2661,7 @@ Filtered Notes/Transcript: ${effectiveTranscript.slice(0, 12000)}`;
                     {/* Profile Picture Library + Upload from PC */}
                     <div className="space-y-3">
                       <label className="block text-xs font-bold uppercase tracking-wider text-slate-500">
-                        Profile Picture
+                        {t("profilePicLabel")}
                       </label>
                       <div className="flex flex-wrap items-center gap-4">
                         <img
@@ -2383,7 +2671,7 @@ Filtered Notes/Transcript: ${effectiveTranscript.slice(0, 12000)}`;
                         />
                         <div className="space-y-1.5">
                           <label className="inline-block px-4 py-2 rounded-xl bg-indigo-50 text-indigo-700 hover:bg-indigo-100 text-xs font-semibold cursor-pointer">
-                            Upload From PC
+                            {t("uploadFromPc")}
                             <input
                               type="file"
                               accept="image/*"
@@ -2392,7 +2680,7 @@ Filtered Notes/Transcript: ${effectiveTranscript.slice(0, 12000)}`;
                             />
                           </label>
                           <p className="text-[11px] text-slate-500">
-                            Or choose an avatar from the Profile Picture Library below:
+                            {t("chooseLibrary")}
                           </p>
                         </div>
                       </div>
@@ -2425,11 +2713,18 @@ Filtered Notes/Transcript: ${effectiveTranscript.slice(0, 12000)}`;
                       </div>
                     </div>
 
+                    {/* Saved Notice right above Email & Password */}
+                    {settingsSavedMsg && (
+                      <div className="bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs p-3 rounded-xl font-medium">
+                        {settingsSavedMsg}
+                      </div>
+                    )}
+
                     {/* Account Credentials (syncs with Teacher Dashboard) */}
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                       <div>
                         <label className="block text-xs font-semibold text-slate-600 mb-1">
-                          Display Name
+                          {t("displayName")}
                         </label>
                         <input
                           type="text"
@@ -2441,7 +2736,7 @@ Filtered Notes/Transcript: ${effectiveTranscript.slice(0, 12000)}`;
                       </div>
                       <div>
                         <label className="block text-xs font-semibold text-slate-600 mb-1">
-                          Email Address
+                          {t("emailAddress")}
                         </label>
                         <input
                           type="email"
@@ -2453,7 +2748,7 @@ Filtered Notes/Transcript: ${effectiveTranscript.slice(0, 12000)}`;
                       </div>
                       <div className="sm:col-span-2">
                         <label className="block text-xs font-semibold text-slate-600 mb-1">
-                          Account Password
+                          {t("accountPassword")}
                         </label>
                         <input
                           type="text"
@@ -2471,13 +2766,13 @@ Filtered Notes/Transcript: ${effectiveTranscript.slice(0, 12000)}`;
                         onClick={() => navigateWithDelay(() => setView("home"))}
                         className="px-4 py-2.5 rounded-xl text-xs font-semibold bg-slate-100 hover:bg-slate-200 text-slate-700 cursor-pointer"
                       >
-                        Back to Workspace
+                        {t("backWorkspace")}
                       </button>
                       <button
                         type="submit"
                         className="px-6 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold transition cursor-pointer"
                       >
-                        Save Settings
+                        {t("saveSettings")}
                       </button>
                     </div>
                   </form>
@@ -2643,12 +2938,8 @@ Filtered Notes/Transcript: ${effectiveTranscript.slice(0, 12000)}`;
                         title="Spoken Language for Live Recognition"
                         className="border border-slate-300 rounded-xl px-3.5 py-2.5 text-sm bg-white outline-none focus:ring-2 focus:ring-indigo-500 disabled:opacity-60"
                       >
-                        <option value="en-US">Speech Language: English (US)</option>
-                        <option value="en-GB">Speech Language: English (UK / International)</option>
-                        <option value="fr-FR">Speech Language: Français (French)</option>
-                        <option value="ar-DZ">Speech Language: العربية (Arabic / Algeria)</option>
-                        <option value="ar-SA">Speech Language: العربية (Arabic Standard)</option>
-                        <option value="es-ES">Speech Language: Español (Spanish)</option>
+                        <option value="en-US">English (EN)</option>
+                        <option value="ar-SA">العربية (AR)</option>
                       </select>
                     </div>
 
@@ -2711,7 +3002,7 @@ Filtered Notes/Transcript: ${effectiveTranscript.slice(0, 12000)}`;
               ) : (
                 <div className="bg-white rounded-2xl border border-slate-200 p-6 shadow-xs">
                   <div className="flex items-center justify-between mb-4">
-                    <h2 className="text-xl font-bold text-slate-900">Lesson Files</h2>
+                    <h2 className="text-xl font-bold text-slate-900">{t("lessonFiles")}</h2>
                     {localData.skipDeleteConfirm && (
                       <button
                         type="button"
@@ -2720,7 +3011,7 @@ Filtered Notes/Transcript: ${effectiveTranscript.slice(0, 12000)}`;
                         }
                         className="text-xs text-slate-500 hover:text-indigo-600 underline cursor-pointer"
                       >
-                        Re-enable delete confirmation
+                        {t("reEnableDelete")}
                       </button>
                     )}
                   </div>
@@ -2740,12 +3031,12 @@ Filtered Notes/Transcript: ${effectiveTranscript.slice(0, 12000)}`;
                             onClick={(e) => requestDeleteLesson(e, lesson)}
                             className="px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-red-50 text-red-600 hover:bg-red-100 cursor-pointer"
                           >
-                            Delete
+                            {t("delete")}
                           </button>
                         </div>
                         <h3 className="font-bold text-slate-900 mt-1">{lesson.title}</h3>
                         <p className="text-xs text-slate-600 mt-2 line-clamp-2">
-                          {lesson.summary?.overview || "Open lesson to view summary and quiz."}
+                          {lesson.summary?.overview || t("openLessonFallback")}
                         </p>
                       </div>
                     ))}
